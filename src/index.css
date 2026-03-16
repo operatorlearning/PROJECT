@@ -1,0 +1,127 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  * { box-sizing: border-box; }
+
+  ::-webkit-scrollbar { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: #e5e7eb; border-radius: 99px; }
+  ::-webkit-scrollbar-thumb:hover { background: #d1d5db; }
+}
+
+@layer components {
+  .btn {
+    @apply px-4 py-2 rounded-xl font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-1 select-none active:scale-[0.97];
+  }
+  .btn-primary {
+    @apply btn bg-gradient-to-r from-primary-600 to-primary-500 text-white hover:from-primary-700 hover:to-primary-600 focus:ring-primary-500 shadow-sm hover:shadow-md;
+  }
+  .btn-secondary {
+    @apply btn bg-gray-100 text-gray-700 hover:bg-gray-200 focus:ring-gray-400;
+  }
+  .btn-ghost {
+    @apply btn bg-transparent text-gray-500 hover:bg-gray-100 hover:text-gray-700 focus:ring-gray-400;
+  }
+  .card {
+    @apply bg-white rounded-2xl shadow-sm border border-gray-100/80;
+  }
+  .input {
+    @apply w-full px-3 py-2 border border-gray-200 rounded-xl text-sm bg-white
+           focus:outline-none focus:ring-2 focus:ring-primary-500/30 focus:border-primary-400
+           transition-all placeholder:text-gray-400;
+  }
+  .input-base {
+    @apply input;
+  }
+  .textarea {
+    @apply input resize-none;
+  }
+}
+
+/* Markdown 内容样式 */
+.markdown-body {
+  @apply text-sm leading-relaxed text-gray-800;
+  word-break: break-word;
+}
+.markdown-body p { @apply my-1.5; }
+.markdown-body p:first-child { @apply mt-0; }
+.markdown-body p:last-child { @apply mb-0; }
+.markdown-body h1 { @apply text-xl font-bold mt-4 mb-2; }
+.markdown-body h2 { @apply text-lg font-bold mt-3 mb-1.5; }
+.markdown-body h3 { @apply text-base font-semibold mt-2 mb-1; }
+.markdown-body ul { @apply list-disc pl-5 my-2 space-y-0.5; }
+.markdown-body ol { @apply list-decimal pl-5 my-2 space-y-0.5; }
+.markdown-body li { @apply text-sm; }
+.markdown-body blockquote {
+  @apply border-l-4 border-gray-200 pl-3 my-2 text-gray-500 italic;
+}
+.markdown-body code:not(pre code) {
+  @apply bg-gray-100 text-pink-600 px-1.5 py-0.5 rounded text-xs font-mono;
+}
+.markdown-body pre {
+  @apply bg-gray-900 text-gray-100 rounded-xl p-4 my-3 overflow-x-auto text-xs leading-relaxed;
+}
+.markdown-body pre code { @apply bg-transparent text-inherit p-0; }
+.markdown-body table { @apply w-full border-collapse my-3 text-sm; }
+.markdown-body th {
+  @apply bg-gray-50 border border-gray-200 px-3 py-2 text-left font-semibold text-gray-700;
+}
+.markdown-body td { @apply border border-gray-200 px-3 py-2; }
+.markdown-body a { @apply text-primary-600 underline hover:text-primary-700; }
+.markdown-body hr { @apply border-gray-200 my-4; }
+.markdown-body strong { @apply font-semibold text-gray-900; }
+
+/* 思考块样式 */
+.think-block {
+  @apply my-2 rounded-xl border border-amber-100 bg-amber-50 overflow-hidden;
+}
+.think-block-header {
+  @apply flex items-center gap-2 px-3 py-2 cursor-pointer select-none
+         text-amber-700 text-xs font-medium hover:bg-amber-100 transition-colors;
+}
+.think-block-content {
+  @apply px-3 pb-3 text-xs text-amber-800 leading-relaxed border-t border-amber-100 pt-2;
+}
+
+/* 输入框自动高度 */
+.auto-textarea {
+  field-sizing: content;
+  min-height: 44px;
+  max-height: 200px;
+}
+
+/* ---- Workflow canvas ---- */
+.workflow-canvas {
+  background-color: #fafbfc;
+  background-image: radial-gradient(circle, #e2e5e9 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* ---- Glass effect ---- */
+.glass {
+  background: rgba(255,255,255,0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* ---- Gradient text ---- */
+.gradient-text {
+  background: linear-gradient(135deg, #0ea5e9, #8b5cf6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+.animate-float { animation: float 3s ease-in-out infinite; }
